@@ -1,0 +1,2907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ID90 Calc">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230f172a'/%3E%3Crect x='10' y='10' width='100' height='100' rx='20' fill='%231e293b' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='60' y='52' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='%2338bdf8'%3EID90%3C/text%3E%3Ctext x='60' y='84' text-anchor='middle' font-family='system-ui,sans-serif' font-size='22' font-weight='700' fill='%2322c55e'%3Evs DIR%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230f172a'/%3E%3Crect x='10' y='10' width='100' height='100' rx='20' fill='%231e293b' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='60' y='52' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='%2338bdf8'%3EID90%3C/text%3E%3Ctext x='60' y='84' text-anchor='middle' font-family='system-ui,sans-serif' font-size='22' font-weight='700' fill='%2322c55e'%3Evs DIR%3C/text%3E%3C/svg%3E">
+<title>ID90 vs. Direct Hotel Rate Calculator</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #263348;
+    --sub-bg: rgba(15, 23, 42, 0.55);
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56, 189, 248, 0.15);
+    --accent-text: #082f49;
+    --green: #22c55e;
+    --green-dim: rgba(34, 197, 94, 0.16);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245, 158, 11, 0.16);
+    --purple: #a855f7;
+    --purple-dim: rgba(168, 85, 247, 0.16);
+    --pink: #ec4899;
+    --pink-dim: rgba(236, 72, 153, 0.16);
+    --danger: #ef4444;
+    --header-bg: rgba(15, 23, 42, 0.94);
+    --verdict-bg: #0b1120;
+    --th-bg: rgba(15, 23, 42, 0.5);
+  }
+
+  body.light-theme {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --card-alt: #e2e8f0;
+    --sub-bg: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --accent-dim: rgba(2, 132, 199, 0.13);
+    --accent-text: #ffffff;
+    --green: #16a34a;
+    --green-dim: rgba(22, 163, 74, 0.14);
+    --amber: #d97706;
+    --amber-dim: rgba(217, 119, 6, 0.15);
+    --purple: #9333ea;
+    --purple-dim: rgba(147, 51, 234, 0.14);
+    --pink: #db2777;
+    --pink-dim: rgba(219, 39, 119, 0.14);
+    --header-bg: rgba(255, 255, 255, 0.94);
+    --verdict-bg: #ffffff;
+    --th-bg: #f1f5f9;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0 0 124px 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.4;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .header-title h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .header-title p {
+    margin: 1px 0 0 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .btn-clear {
+    background: rgba(239, 68, 68, 0.14);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .btn-reset,
+  .btn-theme {
+    background: var(--card-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .btn-clear:active, .btn-reset:active, .btn-theme:active {
+    transform: scale(0.97);
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+
+  .card-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-dim);
+  }
+
+  .select-wrap {
+    position: relative;
+  }
+
+  .select-wrap::after {
+    content: "▾";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    font-size: 14px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .grid-tier {
+    display: grid;
+    grid-template-columns: 1fr 92px;
+    gap: 8px;
+    align-items: end;
+  }
+
+  .field-group {
+    margin-bottom: 11px;
+  }
+
+  .field-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .chip-row {
+    display: flex;
+    gap: 5px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .chip {
+    background: var(--card-alt);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .chip:active,
+  .chip.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .chip-del {
+    color: #ef4444;
+    font-weight: 700;
+    padding-left: 3px;
+    font-size: 13px;
+  }
+
+  .nudge-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-top: 5px;
+  }
+
+  .btn-nudge {
+    background: var(--card-alt);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 0;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .btn-nudge:active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .btn-save-spot {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .spot-form {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .spot-form input {
+    padding: 7px 10px;
+    font-size: 14px;
+  }
+
+  .spot-form button {
+    background: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .award-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-top: 10px;
+  }
+
+  .award-row input {
+    padding: 7px 10px;
+    font-size: 15px;
+  }
+
+  .award-val-preview {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pink);
+    white-space: nowrap;
+  }
+
+  .seg-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .seg-group-sm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+    margin-top: 6px;
+  }
+
+  .seg-group-inline {
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .seg-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    text-align: center;
+  }
+
+  .seg-group-sm .seg-btn,
+  .seg-group-inline .seg-btn {
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .seg-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .input-prefix,
+  .input-suffix {
+    position: relative;
+  }
+
+  .input-prefix span {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  .input-prefix input {
+    padding-left: 24px;
+  }
+
+  .input-suffix span {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  .input-suffix input {
+    padding-right: 26px;
+  }
+
+  .badge-req {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    margin-left: 3px;
+    vertical-align: middle;
+  }
+
+  .badge-opt {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--card-alt);
+    color: var(--muted);
+    margin-left: 3px;
+    vertical-align: middle;
+  }
+
+  .active-offer-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--green-dim);
+    color: var(--green);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+
+  .toggle-info {
+    flex: 1;
+  }
+
+  .toggle-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .toggle-desc {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    transition: 0.2s;
+    border-radius: 26px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: var(--muted);
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+
+  .switch input:checked + .slider {
+    background-color: var(--accent-dim);
+    border-color: var(--accent);
+  }
+
+  .switch input:checked + .slider:before {
+    transform: translateX(20px);
+    background-color: var(--accent);
+  }
+
+  .accordion-toggle {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .accordion-summary {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .accordion-chevron {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  .accordion-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: none;
+  }
+
+  .accordion-body.open {
+    display: block;
+  }
+
+  .sub-section {
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+  }
+
+  .sub-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px 0;
+  }
+
+  /* Visual Comparison Bars */
+  .viz-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 10px;
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .viz-row {
+    display: grid;
+    grid-template-columns: 52px 1fr 78px;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .viz-label {
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .viz-track {
+    height: 16px;
+    background: var(--card-alt);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+  }
+
+  .viz-net {
+    height: 100%;
+    transition: width 0.2s ease;
+  }
+
+  .viz-saved {
+    height: 100%;
+    opacity: 0.25;
+    transition: width 0.2s ease;
+  }
+
+  .viz-direct .viz-net, .viz-direct .viz-saved { background: var(--green); }
+  .viz-id90 .viz-net, .viz-id90 .viz-saved { background: var(--accent); }
+  .viz-ota .viz-net, .viz-ota .viz-saved { background: var(--purple); }
+  .viz-points .viz-net { background: var(--pink); }
+
+  .viz-val {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .viz-legend {
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Comparison Table */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 0 -4px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th, td {
+    padding: 8px 6px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th:first-child, td:first-child {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  th {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--th-bg);
+  }
+
+  .win-col-direct { background: rgba(34, 197, 94, 0.08) !important; }
+  .win-col-id90 { background: rgba(56, 189, 248, 0.08) !important; }
+  .win-col-ota { background: rgba(168, 85, 247, 0.08) !important; }
+
+  tr.row-highlight td {
+    font-weight: 700;
+    color: var(--text);
+    background: var(--accent-dim);
+    border-top: 1px solid var(--accent);
+    border-bottom: 1px solid var(--accent);
+  }
+
+  tr.row-cutoff td {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .win-cell {
+    color: var(--green) !important;
+  }
+
+  .footnote {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 8px 0 0 0;
+    line-height: 1.4;
+  }
+
+  .hint-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--amber-dim);
+    color: #d97706;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 6px;
+    cursor: pointer;
+    line-height: 1.35;
+  }
+
+  body:not(.light-theme) .hint-pill {
+    color: #fcd34d;
+  }
+
+  .resort-pill-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 6px 0 2px 0;
+    text-align: center;
+  }
+
+  .verdict-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: var(--verdict-bg);
+    border-top: 2px solid var(--border);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .verdict-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .verdict-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .verdict-headline {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .verdict-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 2px 0 0 0;
+  }
+
+  .verdict-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .verdict-badge {
+    padding: 6px 9px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .btn-copy-verdict {
+    background: var(--card-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .btn-copy-verdict:active {
+    transform: scale(0.96);
+  }
+
+  .verdict-direct { border-top-color: var(--green); }
+  .verdict-direct .verdict-headline { color: var(--green); }
+  .verdict-direct .verdict-badge { background: var(--green-dim); color: var(--green); }
+
+  .verdict-id90 { border-top-color: var(--accent); }
+  .verdict-id90 .verdict-headline { color: var(--accent); }
+  .verdict-id90 .verdict-badge { background: var(--accent-dim); color: var(--accent); }
+
+  .verdict-ota { border-top-color: var(--purple); }
+  .verdict-ota .verdict-headline { color: var(--purple); }
+  .verdict-ota .verdict-badge { background: var(--purple-dim); color: var(--purple); }
+
+  .verdict-points { border-top-color: var(--pink); }
+  .verdict-points .verdict-headline { color: var(--pink); }
+  .verdict-points .verdict-badge { background: var(--pink-dim); color: var(--pink); }
+
+  .verdict-tie { border-top-color: var(--amber); }
+  .verdict-tie .verdict-headline { color: var(--amber); }
+  .verdict-tie .verdict-badge { background: var(--amber-dim); color: var(--amber); }
+
+  .brand-search-wrap {
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .brand-results {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin-top: 4px;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    max-height: 190px;
+    overflow-y: auto;
+    z-index: 30;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .brand-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-item:last-child {
+    border-bottom: none;
+  }
+
+  .brand-item:active {
+    background: var(--accent-dim);
+  }
+
+  .brand-meta {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .pin-card {
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+
+  .pin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pin-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--sub-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .pin-item.pin-best {
+    border-color: var(--green);
+    background: var(--green-dim);
+  }
+
+  .pin-left {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pin-name {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .pin-meta {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .pin-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .pin-price {
+    text-align: right;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pin-del {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
+  .fnc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .fnc-pill.active {
+    background: var(--pink-dim);
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+
+  .backup-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .backup-status {
+    font-size: 11px;
+    color: var(--green);
+    margin-top: 6px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">
+    <h1>ID90 vs. Direct Gate Calc</h1>
+    <p>True net cost after points, portals &amp; fees</p>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn-theme" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme">☀️</button>
+    <button type="button" class="btn-clear" onclick="clearPrices()">Clear</button>
+    <button type="button" class="btn-reset" onclick="resetDefaults()">Reset</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1. Enter Live Prices -->
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">1. Enter Live Prices</h2>
+      <span class="card-sub">Total = after tax &bull; /Nt = pre-tax</span>
+    </div>
+
+    <div class="grid-3">
+      <div>
+        <label for="priceDirect">Direct <span class="badge-req">Req</span></label>
+        <div class="input-prefix">
+          <span>$</span>
+          <input type="text" id="priceDirect" inputmode="decimal" enterkeyhint="next" placeholder="0.00" onfocus="this.select()" onkeydown="handlePriceKey(event, 'priceId90')" oninput="calculate()">
+        </div>
+        <div class="seg-group-sm" id="directPriceModeGroup">
+          <button type="button" class="seg-btn active" data-val="grand" onclick="setSeg('directPriceMode', 'grand')">Total</button>
+          <button type="button" class="seg-btn" data-val="pretax" onclick="setSeg('directPriceMode', 'pretax')">/Nt</button>
+        </div>
+        <div class="nudge-row">
+          <button type="button" class="btn-nudge" onclick="nudgeDirect(-10)">-10</button>
+          <button type="button" class="btn-nudge" onclick="nudgeDirect(10)">+10</button>
+        </div>
+        <div id="directResortWrap" class="hidden">
+          <div class="resort-pill-label">Resort fee in Total?</div>
+          <div class="seg-group-sm" id="directResortIncGroup">
+            <button type="button" class="seg-btn active" data-val="inc" onclick="setSeg('directResortInc', 'inc')">Included</button>
+            <button type="button" class="seg-btn" data-val="add" onclick="setSeg('directResortInc', 'add')">+At Hotel</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label for="priceId90">ID90 <span class="badge-req">Req</span></label>
+        <div class="input-prefix">
+          <span>$</span>
+          <input type="text" id="priceId90" inputmode="decimal" enterkeyhint="next" placeholder="0.00" onfocus="this.select()" onkeydown="handlePriceKey(event, 'priceOta')" oninput="calculate()">
+        </div>
+        <div class="seg-group-sm" id="id90PriceModeGroup">
+          <button type="button" class="seg-btn active" data-val="grand" onclick="setSeg('id90PriceMode', 'grand')">Total</button>
+          <button type="button" class="seg-btn" data-val="pretax" onclick="setSeg('id90PriceMode', 'pretax')">/Nt</button>
+        </div>
+        <div id="id90ResortWrap" class="hidden">
+          <div class="resort-pill-label">Resort fee in Total?</div>
+          <div class="seg-group-sm" id="id90ResortIncGroup">
+            <button type="button" class="seg-btn" data-val="inc" onclick="setSeg('id90ResortInc', 'inc')">Included</button>
+            <button type="button" class="seg-btn active" data-val="add" onclick="setSeg('id90ResortInc', 'add')">+At Hotel</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label for="priceOta">OTA <span class="badge-opt">Opt</span></label>
+        <div class="input-prefix">
+          <span>$</span>
+          <input type="text" id="priceOta" inputmode="decimal" enterkeyhint="done" placeholder="0.00" onfocus="this.select()" onkeydown="handlePriceKey(event, null)" oninput="calculate()">
+        </div>
+        <div class="seg-group-sm" id="otaPriceModeGroup">
+          <button type="button" class="seg-btn active" data-val="grand" onclick="setSeg('otaPriceMode', 'grand')">Total</button>
+          <button type="button" class="seg-btn" data-val="pretax" onclick="setSeg('otaPriceMode', 'pretax')">/Nt</button>
+        </div>
+        <div id="otaResortWrap" class="hidden">
+          <div class="resort-pill-label">Resort fee in Total?</div>
+          <div class="seg-group-sm" id="otaResortIncGroup">
+            <button type="button" class="seg-btn" data-val="inc" onclick="setSeg('otaResortInc', 'inc')">Included</button>
+            <button type="button" class="seg-btn active" data-val="add" onclick="setSeg('otaResortInc', 'add')">+At Hotel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="award-row">
+      <div>
+        <label for="awardPtsNight" style="margin-bottom:3px;">Or Award Points / Night <span class="badge-opt">Opt</span></label>
+        <input type="text" id="awardPtsNight" inputmode="numeric" placeholder="e.g. 30000" onfocus="this.select()" oninput="calculate()">
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+        <button type="button" class="fnc-pill" id="fncToggleBtn" onclick="toggleFnc()">Free Night Cert</button>
+        <div class="award-val-preview" id="awardValPreview">Points Check</div>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <div class="toggle-title">Using AAA / Corp / Member Rate?</div>
+        <div class="toggle-desc">Skips Direct cashback portals (they usually void rewards on discounted AAA/member rates)</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="aaaRateSafe" checked onchange="calculate()">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </section>
+
+  <!-- Pinned Hotels Comparison (Hidden until pinned) -->
+  <section class="card pin-card hidden" id="pinnedCard">
+    <div class="card-header" style="margin-bottom:8px;">
+      <h2 class="card-title">Pinned Hotels Compare</h2>
+      <button type="button" class="btn-reset" style="padding:4px 8px; font-size:11px;" onclick="clearPins()">Clear Pins</button>
+    </div>
+    <div class="pin-list" id="pinList"></div>
+  </section>
+
+  <!-- 2. Collapsible Stay & Loyalty Setup -->
+  <section class="card">
+    <button type="button" class="accordion-toggle" onclick="toggleSetupAccordion()">
+      <div>
+        <h2 class="card-title" style="margin:0;">2. Stay &amp; Loyalty Setup</h2>
+        <div class="accordion-summary" id="setupSummary">Hilton Gold &bull; 2nt &bull; 15% tax</div>
+      </div>
+      <span class="accordion-chevron" id="setupChevron">▼ Edit</span>
+    </button>
+
+    <div class="accordion-body" id="setupBody">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="card-sub">Saved Property Presets</span>
+        <button type="button" class="btn-save-spot" onclick="toggleSpotForm()">+ Save Spot</button>
+      </div>
+
+      <div id="spotFormWrap" class="spot-form hidden">
+        <input type="text" id="spotNameInput" placeholder="e.g. ORD Hilton" maxlength="24" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCurrentSpot();}">
+        <button type="button" onclick="saveCurrentSpot()">Save</button>
+      </div>
+      <div id="savedSpotsRow" class="chip-row hidden" style="margin-bottom:10px;"></div>
+
+      <div class="brand-search-wrap">
+        <label for="brandSearchInput">Quick Brand Lookup (auto-sets chain, multiplier &amp; F&amp;B)</label>
+        <input type="text" id="brandSearchInput" placeholder="Type brand, e.g. DoubleTree, Home2, Courtyard..." autocomplete="off" onfocus="filterBrands()" oninput="filterBrands()">
+        <div id="brandResults" class="brand-results hidden"></div>
+      </div>
+
+      <div class="grid-tier field-group">
+        <div>
+          <label for="hotelTier">Hotel Chain &amp; Status</label>
+          <div class="select-wrap">
+            <select id="hotelTier" onchange="handleTierChange(false)">
+              <option value="hilton_std">Hilton Gold (Standard 18x)</option>
+              <option value="hilton_ext">Hilton Gold (Home2 / Tru 9x)</option>
+              <option value="marriott_std">Marriott Gold (Standard 12.5x)</option>
+              <option value="marriott_ext">Marriott Gold (Ext. Stay 6.25x)</option>
+              <option value="hyatt_entry">World of Hyatt (Member 5x)</option>
+              <option value="hyatt_studios">Hyatt Studios (Member 2.5x)</option>
+              <option value="choice_entry">Choice Privileges (Member 10x)</option>
+              <option value="ihg_entry">IHG One Rewards (Club 10x)</option>
+              <option value="ihg_ext">IHG Staybridge/Candlewood (5x)</option>
+              <option value="indep">Independent / No Status (0x)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="pointCpp">Pt Value</label>
+          <div class="input-suffix">
+            <input type="text" id="pointCpp" inputmode="decimal" value="0.5" onfocus="this.select()" oninput="calculate()">
+            <span>¢</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="promoBoost">Active Hotel Points Promo</label>
+        <div class="select-wrap">
+          <select id="promoBoost" onchange="calculate()">
+            <option value="none">None (Standard Earning)</option>
+            <option value="2x_base">2x Base Points Promo (+100% Base)</option>
+            <option value="3x_base">3x Base Points Promo (+200% Base)</option>
+            <option value="2000_stay">+2,000 Bonus Points / Stay</option>
+            <option value="2500_stay">+2,500 Bonus Points / Stay</option>
+            <option value="3000_2nt">+3,000 Bonus Points (2+ Nights)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2 field-group">
+        <div>
+          <label for="nights">Nights</label>
+          <input type="text" id="nights" inputmode="numeric" value="2" onfocus="this.select()" oninput="calculate()">
+          <div class="chip-row" data-chip-for="nights">
+            <button type="button" class="chip" data-chip-val="1" onclick="setVal('nights', 1)">1</button>
+            <button type="button" class="chip" data-chip-val="2" onclick="setVal('nights', 2)">2</button>
+            <button type="button" class="chip" data-chip-val="3" onclick="setVal('nights', 3)">3</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="taxRate">Room Tax %</label>
+          <input type="text" id="taxRate" inputmode="decimal" value="15" onfocus="this.select()" oninput="calculate()">
+          <div class="chip-row" data-chip-for="taxRate">
+            <button type="button" class="chip" data-chip-val="12" onclick="setVal('taxRate', 12)">12%</button>
+            <button type="button" class="chip" data-chip-val="15" onclick="setVal('taxRate', 15)">15%</button>
+            <button type="button" class="chip" data-chip-val="18" onclick="setVal('taxRate', 18)">18%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Hub City Tax Presets</label>
+        <div class="chip-row" style="margin-top:0;">
+          <button type="button" class="chip" onclick="setHubTax(14.75, 3.5)">NYC 14.75%+$3.50</button>
+          <button type="button" class="chip" onclick="setHubTax(17.4, 0)">CHI 17.4%</button>
+          <button type="button" class="chip" onclick="setHubTax(17, 0)">TX 17%</button>
+          <button type="button" class="chip" onclick="setHubTax(13.38, 0)">LAS 13.38%</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="resortFee">Resort Fee / Night</label>
+          <div class="input-prefix">
+            <span>$</span>
+            <input type="text" id="resortFee" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+          </div>
+          <div class="chip-row" data-chip-for="resortFee">
+            <button type="button" class="chip" data-chip-val="0" onclick="setVal('resortFee', 0)">$0</button>
+            <button type="button" class="chip" data-chip-val="25" onclick="setVal('resortFee', 25)">$25</button>
+            <button type="button" class="chip" data-chip-val="35" onclick="setVal('resortFee', 35)">$35</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="flatCityFee">Flat City Fee / Night</label>
+          <div class="input-prefix">
+            <span>$</span>
+            <input type="text" id="flatCityFee" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+          </div>
+          <div class="chip-row" data-chip-for="flatCityFee">
+            <button type="button" class="chip" data-chip-val="0" onclick="setVal('flatCityFee', 0)">$0</button>
+            <button type="button" class="chip" data-chip-val="3" onclick="setVal('flatCityFee', 3)">$3</button>
+            <button type="button" class="chip" data-chip-val="5" onclick="setVal('flatCityFee', 5)">$5</button>
+          </div>
+        </div>
+      </div>
+      <p class="footnote">Resort &amp; flat city fees are excluded from hotel points and cashback portals.</p>
+
+      <div class="backup-row">
+        <button type="button" class="btn-reset" id="exportBtn" style="flex:1;" onclick="exportBackup()">Export Backup</button>
+        <button type="button" class="btn-reset" style="flex:1;" onclick="toggleImportForm()">Import Backup</button>
+      </div>
+      <div id="importWrap" class="spot-form hidden">
+        <input type="text" id="importJsonInput" placeholder="Paste exported backup JSON">
+        <button type="button" onclick="importBackup()">Load</button>
+      </div>
+      <div id="backupStatus" class="backup-status hidden"></div>
+    </div>
+  </section>
+
+  <!-- 3. Collapsible Direct Perks & Tie-Breakers -->
+  <section class="card">
+    <button type="button" class="accordion-toggle" onclick="togglePerksAccordion()">
+      <div>
+        <h2 class="card-title" style="margin:0;">3. Direct Perks &amp; Tie-Breakers</h2>
+        <div class="accordion-summary" id="perksSummary">$15 base cushion &bull; No extra perks</div>
+      </div>
+      <span class="accordion-chevron" id="perksChevron">▼ Edit</span>
+    </button>
+
+    <div class="accordion-body" id="perksBody">
+      <div class="grid-2 field-group">
+        <div>
+          <label for="fbCredit">Food &amp; Drink ($/nt, 60% val)</label>
+          <div class="input-prefix">
+            <span>$</span>
+            <input type="text" id="fbCredit" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+          </div>
+          <div class="chip-row" data-chip-for="fbCredit">
+            <button type="button" class="chip" data-chip-val="0" onclick="setVal('fbCredit', 0)">$0</button>
+            <button type="button" class="chip" data-chip-val="15" onclick="setVal('fbCredit', 15)">$15</button>
+            <button type="button" class="chip" data-chip-val="30" onclick="setVal('fbCredit', 30)">$30</button>
+            <button type="button" class="chip" onclick="doubleFbCredit()">&times;2 Guests</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="eqnValue">100% Perks / Status ($/nt)</label>
+          <div class="input-prefix">
+            <span>$</span>
+            <input type="text" id="eqnValue" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+          </div>
+          <div class="chip-row" data-chip-for="eqnValue">
+            <button type="button" class="chip" data-chip-val="0" onclick="setVal('eqnValue', 0)">$0</button>
+            <button type="button" class="chip" data-chip-val="5" onclick="setVal('eqnValue', 5)">$5</button>
+            <button type="button" class="chip" data-chip-val="10" onclick="setVal('eqnValue', 10)">$10</button>
+            <button type="button" class="chip" data-chip-val="20" onclick="setVal('eqnValue', 20)">$20</button>
+          </div>
+        </div>
+      </div>
+      <p class="footnote" style="margin:0 0 8px 0;">Use 100% Perks for status-night value, free parking, or waived fees included only with Direct.</p>
+
+      <div id="hiltonFbHint" class="hint-pill hidden" style="margin-bottom:10px;" onclick="applyHiltonFbHint()">
+        + Tap for Hilton Gold F&amp;B ($15/nt solo, $30/nt 2 guests; $0 at Hampton/Homewood/Embassy)
+      </div>
+
+      <div class="grid-2 field-group">
+        <div>
+          <label>Need Late Checkout?</label>
+          <div class="seg-group" id="lateCheckoutGroup">
+            <button type="button" class="seg-btn active" data-val="no" onclick="setSeg('lateCheckout', 'no')">No</button>
+            <button type="button" class="seg-btn" data-val="yes" onclick="setSeg('lateCheckout', 'yes')">Yes (+$15)</button>
+          </div>
+        </div>
+
+        <div>
+          <label>Room Upgrade Likely?</label>
+          <div class="seg-group" id="upgradeLikelyGroup">
+            <button type="button" class="seg-btn active" data-val="no" onclick="setSeg('upgradeLikely', 'no')">No</button>
+            <button type="button" class="seg-btn" data-val="yes" onclick="setSeg('upgradeLikely', 'yes')">Yes (+$15)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-top:4px;">
+        <label>Cancellation Flexibility ($10/nt)</label>
+        <div class="seg-group" id="cancelFlexGroup" style="grid-template-columns:1fr 1fr 1fr;">
+          <button type="button" class="seg-btn active" data-val="same" onclick="setSeg('cancelFlex', 'same')">Same ($0)</button>
+          <button type="button" class="seg-btn" data-val="id90_strict" onclick="setSeg('cancelFlex', 'id90_strict')">ID90 Strict</button>
+          <button type="button" class="seg-btn" data-val="dir_strict" onclick="setSeg('cancelFlex', 'dir_strict')">Direct Strict</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Collapsible Portal & Credit Card Offers -->
+  <section class="card">
+    <button type="button" class="accordion-toggle" onclick="toggleOffersAccordion()">
+      <div>
+        <div style="display:flex; align-items:center; flex-wrap:wrap;">
+          <h2 class="card-title" style="margin:0;">4. Cashback Portals &amp; Card Rewards</h2>
+          <span class="active-offer-pill hidden" id="activeOfferPill">Offer Active</span>
+        </div>
+        <div class="accordion-summary" id="offersSummary">Direct: 4% Card | ID90: 3% Card | OTA: 3% Card</div>
+      </div>
+      <span class="accordion-chevron" id="offersChevron">▼ Edit</span>
+    </button>
+
+    <div class="accordion-body" id="offersBody">
+      <div class="field-group">
+        <label>Rakuten Payout Type</label>
+        <div class="seg-group" id="rakutenMultGroup">
+          <button type="button" class="seg-btn active" data-val="1.0" onclick="setSeg('rakutenMult', '1.0')">Cash / C1S (1.0x)</button>
+          <button type="button" class="seg-btn" data-val="1.1" onclick="setSeg('rakutenMult', '1.1')">Amex MR (1.1x)</button>
+        </div>
+      </div>
+
+      <!-- Direct Offers -->
+      <div class="sub-section">
+        <h3 class="sub-section-title">Direct Booking Offers</h3>
+
+        <div class="field-group">
+          <label>Quick Direct Card Presets</label>
+          <div class="chip-row" data-chip-for="directCardBasePct" style="margin-top:0;">
+            <button type="button" class="chip" data-chip-val="4" onclick="setVal('directCardBasePct', 4)">Altitude Connect 4%</button>
+            <button type="button" class="chip" data-chip-val="3.5" onclick="setVal('directCardBasePct', 3.5)">Hilton No-AF 3.5%</button>
+            <button type="button" class="chip" data-chip-val="2" onclick="setVal('directCardBasePct', 2)">2%</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Cashback Portal (Applied to Pre-Tax Room)</label>
+          <div class="seg-group" id="directPortalTypeGroup" style="margin-bottom:8px;">
+            <button type="button" class="seg-btn active" data-val="pct" onclick="setSeg('directPortalType', 'pct')">% Cashback</button>
+            <button type="button" class="seg-btn" data-val="flat" onclick="setSeg('directPortalType', 'flat')">$ Off Min Spend</button>
+          </div>
+          <div id="directPortalPctWrap">
+            <input type="text" id="directPortalPct" inputmode="decimal" value="0" placeholder="% Cashback" onfocus="this.select()" oninput="calculate()">
+            <div class="chip-row" data-chip-for="directPortalPct">
+              <button type="button" class="chip" data-chip-val="0" onclick="setPortalPreset('direct', 0)">0%</button>
+              <button type="button" class="chip" data-chip-val="3" onclick="setPortalPreset('direct', 3)">3% Rakuten Std</button>
+              <button type="button" class="chip" data-chip-val="7" onclick="setPortalPreset('direct', 7)">7% C1 Offers</button>
+              <button type="button" class="chip" data-chip-val="10" onclick="setPortalPreset('direct', 10)">10% Rakuten Peak</button>
+              <button type="button" class="chip" data-chip-val="24" onclick="setPortalPreset('direct', 24)">24% C1 IHG</button>
+              <button type="button" class="chip" data-chip-val="33" onclick="setPortalPreset('direct', 33)">33% C1 Hilton</button>
+            </div>
+          </div>
+          <div id="directPortalFlatWrap" class="grid-2 hidden">
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="text" id="directPortalFlatAmt" inputmode="decimal" value="0" placeholder="Cashback $" onfocus="this.select()" oninput="calculate()">
+            </div>
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="text" id="directPortalFlatMin" inputmode="decimal" value="0" placeholder="Min Pre-Tax" onfocus="this.select()" oninput="calculate()">
+            </div>
+          </div>
+          <p class="footnote">Preset rates are typical/peak references (rates change daily; Hyatt is typically excluded).</p>
+          <div id="portalAaaWarning" class="hint-pill hidden" onclick="disableAaaSafe()">
+            Paused by "Using AAA / Corp / Member Rate?" in §1 &mdash; Tap to enable portal cashback
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Credit Card Base % &amp; Offer (After Tax)</label>
+          <div class="chip-row" style="margin:0 0 8px 0;">
+            <button type="button" class="chip" onclick="setCardOfferPreset('none', 0, 0)">No Offer</button>
+            <button type="button" class="chip" onclick="setCardOfferPreset('pct', 10, 0)">+10% Offer</button>
+            <button type="button" class="chip" onclick="setCardOfferPreset('flat', 40, 200)">$40/$200</button>
+            <button type="button" class="chip" onclick="setCardOfferPreset('flat', 50, 250)">$50/$250</button>
+            <button type="button" class="chip" onclick="setCardOfferPreset('flat', 60, 300)">$60/$300</button>
+          </div>
+          <div class="seg-group" id="directCardTypeGroup" style="margin-bottom:8px;">
+            <button type="button" class="seg-btn active" data-val="pct" onclick="setSeg('directCardType', 'pct')">% Card Offer</button>
+            <button type="button" class="seg-btn" data-val="flat" onclick="setSeg('directCardType', 'flat')">$ Off Min Spend</button>
+          </div>
+          <div id="directCardPctWrap" class="grid-2">
+            <div>
+              <label for="directCardBasePct">Base Card %</label>
+              <input type="text" id="directCardBasePct" inputmode="decimal" value="4" onfocus="this.select()" oninput="calculate()">
+            </div>
+            <div>
+              <label for="directCardExtraPct">Extra Offer %</label>
+              <input type="text" id="directCardExtraPct" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+            </div>
+          </div>
+          <div id="directCardFlatWrap" class="grid-3 hidden">
+            <div>
+              <label for="directCardBasePctFlat">Base %</label>
+              <input type="text" id="directCardBasePctFlat" inputmode="decimal" value="4" onfocus="this.select()" oninput="syncBaseCard('direct', true)">
+            </div>
+            <div>
+              <label for="directCardFlatAmt">Offer $ Back</label>
+              <input type="text" id="directCardFlatAmt" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+            </div>
+            <div>
+              <label for="directCardFlatMin">Min Total $</label>
+              <input type="text" id="directCardFlatMin" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ID90 Card -->
+      <div class="sub-section">
+        <h3 class="sub-section-title">ID90 Travel Card Rewards (After Tax)</h3>
+        <label for="id90CardPct">ID90 Credit Card Return % (e.g. 3% Autograph; Altitude is 1%)</label>
+        <input type="text" id="id90CardPct" inputmode="decimal" value="3" onfocus="this.select()" oninput="calculate()">
+        <div class="chip-row" data-chip-for="id90CardPct">
+          <button type="button" class="chip" data-chip-val="2" onclick="setVal('id90CardPct', 2)">2%</button>
+          <button type="button" class="chip" data-chip-val="3" onclick="setVal('id90CardPct', 3)">3%</button>
+          <button type="button" class="chip" data-chip-val="4" onclick="setVal('id90CardPct', 4)">4%</button>
+          <button type="button" class="chip" data-chip-val="5" onclick="setVal('id90CardPct', 5)">5%</button>
+        </div>
+      </div>
+
+      <!-- OTA Offers -->
+      <div class="sub-section">
+        <h3 class="sub-section-title">OTA (Expedia / Bank Portal) Offers</h3>
+
+        <div class="field-group">
+          <label for="otaLoyaltyPct">OTA Loyalty Earn % (Pre-Tax, 90% val — e.g. OneKey 2%)</label>
+          <input type="text" id="otaLoyaltyPct" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+        </div>
+
+        <div class="field-group">
+          <label>OTA Cashback Portal (Pre-Tax Room)</label>
+          <div class="seg-group" id="otaPortalTypeGroup" style="margin-bottom:8px;">
+            <button type="button" class="seg-btn active" data-val="pct" onclick="setSeg('otaPortalType', 'pct')">% Cashback</button>
+            <button type="button" class="seg-btn" data-val="flat" onclick="setSeg('otaPortalType', 'flat')">$ Off Min Spend</button>
+          </div>
+          <div id="otaPortalPctWrap">
+            <input type="text" id="otaPortalPct" inputmode="decimal" value="0" placeholder="% Cashback" onfocus="this.select()" oninput="calculate()">
+            <div class="chip-row" data-chip-for="otaPortalPct">
+              <button type="button" class="chip" data-chip-val="0" onclick="setPortalPreset('ota', 0)">0%</button>
+              <button type="button" class="chip" data-chip-val="3" onclick="setPortalPreset('ota', 3)">3% Rakuten Exp</button>
+              <button type="button" class="chip" data-chip-val="6" onclick="setPortalPreset('ota', 6)">6% Rakuten Peak</button>
+              <button type="button" class="chip" data-chip-val="15" onclick="setPortalPreset('ota', 15)">15% Rakuten PL</button>
+              <button type="button" class="chip" data-chip-val="25" onclick="setPortalPreset('ota', 25)">25% C1 Exp</button>
+              <button type="button" class="chip" data-chip-val="30" onclick="setPortalPreset('ota', 30)">30% C1 H.com</button>
+            </div>
+          </div>
+          <div id="otaPortalFlatWrap" class="grid-2 hidden">
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="text" id="otaPortalFlatAmt" inputmode="decimal" value="0" placeholder="Cashback $" onfocus="this.select()" oninput="calculate()">
+            </div>
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="text" id="otaPortalFlatMin" inputmode="decimal" value="0" placeholder="Min Pre-Tax" onfocus="this.select()" oninput="calculate()">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>OTA Card Base % &amp; Offer (After Tax)</label>
+          <div class="seg-group" id="otaCardTypeGroup" style="margin-bottom:8px;">
+            <button type="button" class="seg-btn active" data-val="pct" onclick="setSeg('otaCardType', 'pct')">% Card Offer</button>
+            <button type="button" class="seg-btn" data-val="flat" onclick="setSeg('otaCardType', 'flat')">$ Off Min Spend</button>
+          </div>
+          <div id="otaCardPctWrap" class="grid-2">
+            <div>
+              <label for="otaCardBasePct">Base Card %</label>
+              <input type="text" id="otaCardBasePct" inputmode="decimal" value="3" onfocus="this.select()" oninput="calculate()">
+            </div>
+            <div>
+              <label for="otaCardExtraPct">Extra Offer %</label>
+              <input type="text" id="otaCardExtraPct" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+            </div>
+          </div>
+          <div class="chip-row" data-chip-for="otaCardBasePct">
+            <button type="button" class="chip" data-chip-val="2" onclick="setVal('otaCardBasePct', 2)">2%</button>
+            <button type="button" class="chip" data-chip-val="3" onclick="setVal('otaCardBasePct', 3)">3%</button>
+            <button type="button" class="chip" data-chip-val="4" onclick="setVal('otaCardBasePct', 4)">4%</button>
+            <button type="button" class="chip" data-chip-val="5" onclick="setVal('otaCardBasePct', 5)">5%</button>
+          </div>
+          <div id="otaCardFlatWrap" class="grid-3 hidden">
+            <div>
+              <label for="otaCardBasePctFlat">Base %</label>
+              <input type="text" id="otaCardBasePctFlat" inputmode="decimal" value="3" onfocus="this.select()" oninput="syncBaseCard('ota', true)">
+            </div>
+            <div>
+              <label for="otaCardFlatAmt">Offer $ Back</label>
+              <input type="text" id="otaCardFlatAmt" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+            </div>
+            <div>
+              <label for="otaCardFlatMin">Min Total $</label>
+              <input type="text" id="otaCardFlatMin" inputmode="decimal" value="0" onfocus="this.select()" oninput="calculate()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Line-by-Line Math -->
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">5. Breakdown &amp; Break-Even</h2>
+      <div class="seg-group-inline" id="tableViewModeGroup">
+        <button type="button" class="seg-btn active" data-val="total" onclick="setSeg('tableViewMode', 'total')">Stay Total</button>
+        <button type="button" class="seg-btn" data-val="pernight" onclick="setSeg('tableViewMode', 'pernight')">Per Night</button>
+      </div>
+    </div>
+
+    <!-- Visual Comparison Bars -->
+    <div id="vizBarsWrap" class="viz-bars hidden">
+      <div class="viz-row viz-direct">
+        <span class="viz-label">Direct</span>
+        <div class="viz-track">
+          <div class="viz-net" id="vizNetDir" style="width:0%"></div>
+          <div class="viz-saved" id="vizSavedDir" style="width:0%"></div>
+        </div>
+        <span class="viz-val" id="vizValDir">—</span>
+      </div>
+      <div class="viz-row viz-id90">
+        <span class="viz-label">ID90</span>
+        <div class="viz-track">
+          <div class="viz-net" id="vizNetId90" style="width:0%"></div>
+          <div class="viz-saved" id="vizSavedId90" style="width:0%"></div>
+        </div>
+        <span class="viz-val" id="vizValId90">—</span>
+      </div>
+      <div class="viz-row viz-ota hidden" id="vizRowOta">
+        <span class="viz-label">OTA</span>
+        <div class="viz-track">
+          <div class="viz-net" id="vizNetOta" style="width:0%"></div>
+          <div class="viz-saved" id="vizSavedOta" style="width:0%"></div>
+        </div>
+        <span class="viz-val" id="vizValOta">—</span>
+      </div>
+      <div class="viz-row viz-points hidden" id="vizRowPoints">
+        <span class="viz-label">Points</span>
+        <div class="viz-track">
+          <div class="viz-net" id="vizNetPoints" style="width:0%"></div>
+        </div>
+        <span class="viz-val" id="vizValPoints">—</span>
+      </div>
+      <div class="viz-legend">
+        <span>Solid = True Net Cost</span>
+        <span>Faded = Points &amp; Rewards Offset</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th data-col="direct">Direct</th>
+            <th data-col="id90">ID90</th>
+            <th data-col="ota">OTA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Total Paid (After Tax)</td>
+            <td data-col="direct" id="m_cash_dir">—</td>
+            <td data-col="id90" id="m_cash_id90">—</td>
+            <td data-col="ota" id="m_cash_ota">—</td>
+          </tr>
+          <tr>
+            <td>Room Spend (Pre-Tax)</td>
+            <td data-col="direct" id="m_pre_dir">—</td>
+            <td data-col="id90" id="m_pre_id90">—</td>
+            <td data-col="ota" id="m_pre_ota">—</td>
+          </tr>
+          <tr>
+            <td>- Loyalty Points</td>
+            <td data-col="direct" id="m_pts_dir">—</td>
+            <td data-col="id90" id="m_pts_id90">$0.00</td>
+            <td data-col="ota" id="m_pts_ota">—</td>
+          </tr>
+          <tr>
+            <td>- Cashback Portal</td>
+            <td data-col="direct" id="m_port_dir">—</td>
+            <td data-col="id90" id="m_port_id90">$0.00</td>
+            <td data-col="ota" id="m_port_ota">—</td>
+          </tr>
+          <tr>
+            <td>- Card Rewards</td>
+            <td data-col="direct" id="m_card_dir">—</td>
+            <td data-col="id90" id="m_card_id90">—</td>
+            <td data-col="ota" id="m_card_ota">—</td>
+          </tr>
+          <tr>
+            <td>- Food/Drink &amp; Perks</td>
+            <td data-col="direct" id="m_fb_dir">—</td>
+            <td data-col="id90" id="m_fb_id90">$0.00</td>
+            <td data-col="ota" id="m_fb_ota">$0.00</td>
+          </tr>
+          <tr class="row-highlight">
+            <td>= True Net Cost</td>
+            <td data-col="direct" id="m_net_dir">—</td>
+            <td data-col="id90" id="m_net_id90">—</td>
+            <td data-col="ota" id="m_net_ota">—</td>
+          </tr>
+          <tr class="row-cutoff">
+            <td>Break-Even Price</td>
+            <td data-col="direct" id="m_cut_dir">—</td>
+            <td data-col="id90">Baseline</td>
+            <td data-col="ota" id="m_cut_ota">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">
+      *Haircuts: 10% on loyalty points, 5% on cashback portals, 40% on hotel F&amp;B credits. Direct gets a $15 base cushion (+$15 each for late checkout or upgrade, +/-$10/nt if one channel has stricter cancellation). Award Points check assumes resort fees are waived on points (true for Hilton/Hyatt/IHG).
+    </p>
+  </section>
+
+</div>
+
+<!-- Sticky Bottom Verdict Bar -->
+<div class="verdict-bar" id="verdictBar">
+  <div class="verdict-inner">
+    <div class="verdict-main">
+      <div class="verdict-headline" id="verdictHeadline">Enter Direct &amp; ID90 Prices</div>
+      <div class="verdict-sub" id="verdictSub">Type both prices above to see which channel wins</div>
+    </div>
+    <div class="verdict-actions">
+      <div class="verdict-badge hidden" id="verdictBadge">+$0.00</div>
+      <button type="button" class="btn-copy-verdict hidden" id="pinHotelBtn" onclick="pinCurrentHotel()">Pin</button>
+      <button type="button" class="btn-copy-verdict hidden" id="copyVerdictBtn" onclick="copyVerdictSummary()">Copy</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'id90_gate_calc_v8';
+  const SPOTS_KEY = 'id90_saved_spots_v1';
+
+  const TIERS = {
+    hilton_std:   { short: "Hilton Gold", name: "Hilton Gold (Standard)", baseMult: 10, eliteBonus: 0.80, defaultCpp: 0.5, isHiltonGold: true },
+    hilton_ext:   { short: "Hilton Home2/Tru", name: "Hilton Gold (Home2/Tru)", baseMult: 5, eliteBonus: 0.80, defaultCpp: 0.5, isHiltonGold: false },
+    marriott_std: { short: "Marriott Gold", name: "Marriott Gold (Standard)", baseMult: 10, eliteBonus: 0.25, defaultCpp: 0.7, isHiltonGold: false },
+    marriott_ext: { short: "Marriott Ext", name: "Marriott Gold (Ext Stay)", baseMult: 5, eliteBonus: 0.25, defaultCpp: 0.7, isHiltonGold: false },
+    hyatt_entry:  { short: "Hyatt Member", name: "World of Hyatt (Member)", baseMult: 5, eliteBonus: 0.00, defaultCpp: 1.7, isHiltonGold: false },
+    hyatt_studios:{ short: "Hyatt Studios", name: "Hyatt Studios (Member)", baseMult: 2.5, eliteBonus: 0.00, defaultCpp: 1.7, isHiltonGold: false },
+    choice_entry: { short: "Choice Member", name: "Choice Privileges (Member)", baseMult: 10, eliteBonus: 0.00, defaultCpp: 0.8, isHiltonGold: false },
+    ihg_entry:    { short: "IHG Club", name: "IHG One Rewards (Club)", baseMult: 10, eliteBonus: 0.00, defaultCpp: 0.6, isHiltonGold: false },
+    ihg_ext:      { short: "IHG Ext", name: "IHG Staybridge/Candlewood", baseMult: 5, eliteBonus: 0.00, defaultCpp: 0.6, isHiltonGold: false },
+    indep:        { short: "Independent", name: "Independent / No Status", baseMult: 0, eliteBonus: 0.00, defaultCpp: 0.0, isHiltonGold: false }
+  };
+
+  const BRANDS = [
+    { name: 'Hilton Hotels & Resorts', tier: 'hilton_std', fb: 15, note: '18x • $15 F&B' },
+    { name: 'DoubleTree by Hilton', tier: 'hilton_std', fb: 15, note: '18x • $15 F&B' },
+    { name: 'Hilton Garden Inn', tier: 'hilton_std', fb: 15, note: '18x • $15 F&B' },
+    { name: 'Curio Collection by Hilton', tier: 'hilton_std', fb: 15, note: '18x • $15-18 F&B' },
+    { name: 'Tapestry Collection by Hilton', tier: 'hilton_std', fb: 15, note: '18x • $15-18 F&B' },
+    { name: 'Canopy by Hilton', tier: 'hilton_std', fb: 15, note: '18x • $15-18 F&B' },
+    { name: 'Motto by Hilton', tier: 'hilton_std', fb: 15, note: '18x • $15-18 F&B' },
+    { name: 'Signia by Hilton', tier: 'hilton_std', fb: 15, note: '18x • $15-18 F&B' },
+    { name: 'Waldorf Astoria', tier: 'hilton_std', fb: 25, note: '18x • $25 F&B' },
+    { name: 'Conrad Hotels', tier: 'hilton_std', fb: 25, note: '18x • $25 F&B' },
+    { name: 'LXR Hotels', tier: 'hilton_std', fb: 25, note: '18x • $25 F&B' },
+    { name: 'Hampton by Hilton', tier: 'hilton_std', fb: 0, note: '18x • Free Bfast All' },
+    { name: 'Embassy Suites', tier: 'hilton_std', fb: 0, note: '18x • Free Bfast All' },
+    { name: 'Homewood Suites', tier: 'hilton_ext', fb: 0, note: '9x • Free Bfast All' },
+    { name: 'Home2 Suites', tier: 'hilton_ext', fb: 0, note: '9x • Free Bfast All' },
+    { name: 'Tru by Hilton', tier: 'hilton_ext', fb: 0, note: '9x • Free Bfast All' },
+    { name: 'Spark by Hilton', tier: 'hilton_ext', fb: 0, note: '9x • Free Bfast All' },
+    { name: 'Marriott / JW Marriott', tier: 'marriott_std', fb: 0, note: '12.5x' },
+    { name: 'Courtyard by Marriott', tier: 'marriott_std', fb: 0, note: '12.5x' },
+    { name: 'Westin / Sheraton', tier: 'marriott_std', fb: 0, note: '12.5x' },
+    { name: 'Fairfield / SpringHill Suites', tier: 'marriott_std', fb: 0, note: '12.5x • Free Bfast' },
+    { name: 'AC Hotels / Aloft / Moxy', tier: 'marriott_std', fb: 0, note: '12.5x' },
+    { name: 'Autograph / Renaissance / W', tier: 'marriott_std', fb: 0, note: '12.5x' },
+    { name: 'Ritz-Carlton / St. Regis', tier: 'marriott_std', fb: 0, note: '12.5x' },
+    { name: 'Residence Inn', tier: 'marriott_ext', fb: 0, note: '6.25x • Free Bfast' },
+    { name: 'TownePlace Suites', tier: 'marriott_ext', fb: 0, note: '6.25x • Free Bfast' },
+    { name: 'Element by Westin', tier: 'marriott_ext', fb: 0, note: '6.25x • Free Bfast' },
+    { name: 'Hyatt Regency / Grand / Park', tier: 'hyatt_entry', fb: 0, note: '5x' },
+    { name: 'Hyatt Place / Hyatt House', tier: 'hyatt_entry', fb: 0, note: '5x' },
+    { name: 'Andaz / Thompson / Centric', tier: 'hyatt_entry', fb: 0, note: '5x' },
+    { name: 'Hyatt Studios', tier: 'hyatt_studios', fb: 0, note: '2.5x' },
+    { name: 'Holiday Inn / Express', tier: 'ihg_entry', fb: 0, note: '10x' },
+    { name: 'InterContinental / Kimpton', tier: 'ihg_entry', fb: 0, note: '10x' },
+    { name: 'Crowne Plaza / Indigo / voco', tier: 'ihg_entry', fb: 0, note: '10x' },
+    { name: 'Staybridge / Candlewood Suites', tier: 'ihg_ext', fb: 0, note: '5x' },
+    { name: 'Comfort / Quality / Cambria (Choice)', tier: 'choice_entry', fb: 0, note: '10x' }
+  ];
+
+  function filterBrands() {
+    const q = (document.getElementById('brandSearchInput').value || '').trim().toLowerCase();
+    const box = document.getElementById('brandResults');
+    if (!q) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
+    const matches = BRANDS.filter(b => b.name.toLowerCase().includes(q)).slice(0, 8);
+    box.innerHTML = '';
+    if (!matches.length) {
+      box.classList.add('hidden');
+      return;
+    }
+    matches.forEach(b => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'brand-item';
+      btn.onclick = () => selectBrand(b);
+      const nm = document.createElement('span');
+      nm.textContent = b.name;
+      const mt = document.createElement('span');
+      mt.className = 'brand-meta';
+      mt.textContent = b.note;
+      btn.appendChild(nm);
+      btn.appendChild(mt);
+      box.appendChild(btn);
+    });
+    box.classList.remove('hidden');
+  }
+
+  function selectBrand(b) {
+    document.getElementById('hotelTier').value = b.tier;
+    document.getElementById('fbCredit').value = b.fb;
+    document.getElementById('brandSearchInput').value = b.name;
+    document.getElementById('brandResults').classList.add('hidden');
+    handleTierChange(false);
+  }
+
+  document.addEventListener('click', (e) => {
+    const wrap = document.querySelector('.brand-search-wrap');
+    if (wrap && !wrap.contains(e.target)) {
+      document.getElementById('brandResults').classList.add('hidden');
+    }
+  });
+
+  const DEFAULT_STATE = {
+    theme: 'dark',
+    directPriceMode: 'grand',
+    id90PriceMode: 'grand',
+    otaPriceMode: 'grand',
+    directResortInc: 'inc',
+    id90ResortInc: 'add',
+    otaResortInc: 'add',
+    tableViewMode: 'total',
+    cancelFlex: 'same',
+    lateCheckout: 'no',
+    upgradeLikely: 'no',
+    rakutenMult: '1.0',
+    directPortalType: 'pct',
+    directCardType: 'pct',
+    otaPortalType: 'pct',
+    otaCardType: 'pct',
+    useFnc: false,
+    setupOpen: false,
+    perksOpen: false,
+    offersOpen: false
+  };
+
+  const DEFAULT_INPUTS = {
+    hotelTier: 'hilton_std',
+    pointCpp: '0.5',
+    promoBoost: 'none',
+    nights: '2',
+    taxRate: '15',
+    resortFee: '0',
+    flatCityFee: '0',
+    priceDirect: '',
+    priceId90: '',
+    priceOta: '',
+    awardPtsNight: '',
+    aaaRateSafe: true,
+    fbCredit: '0',
+    eqnValue: '0',
+    directPortalPct: '0',
+    directPortalFlatAmt: '0',
+    directPortalFlatMin: '0',
+    directCardBasePct: '4',
+    directCardExtraPct: '0',
+    directCardFlatAmt: '0',
+    directCardFlatMin: '0',
+    id90CardPct: '3',
+    otaLoyaltyPct: '0',
+    otaPortalPct: '0',
+    otaPortalFlatAmt: '0',
+    otaPortalFlatMin: '0',
+    otaCardBasePct: '3',
+    otaCardExtraPct: '0',
+    otaCardFlatAmt: '0',
+    otaCardFlatMin: '0'
+  };
+
+  let state = { ...DEFAULT_STATE };
+  let savedSpots = [];
+  let pinnedHotels = [];
+  let lastPinSnapshot = null;
+  let activeSpotName = '';
+  let lastSummaryText = '';
+  let isHydrating = false;
+
+  function num(id) {
+    const el = document.getElementById(id);
+    if (!el) return 0;
+    const cleaned = String(el.value).replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');
+    const parsed = parseFloat(cleaned);
+    return isNaN(parsed) ? 0 : parsed;
+  }
+
+  function fmt(val) {
+    return '$' + val.toFixed(2);
+  }
+
+  function fmtDeduct(val) {
+    return val > 0.004 ? '-$' + val.toFixed(2) : '$0.00';
+  }
+
+  function setVal(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+    calculate();
+  }
+
+  function nudgeDirect(delta) {
+    const current = num('priceDirect');
+    const next = Math.max(0, current + delta);
+    document.getElementById('priceDirect').value = next > 0 ? next.toFixed(2).replace(/\.00$/, '') : '';
+    calculate();
+  }
+
+  function setHubTax(tax, cityFee) {
+    document.getElementById('taxRate').value = tax;
+    document.getElementById('flatCityFee').value = cityFee;
+    calculate();
+  }
+
+  function doubleFbCredit() {
+    const cur = num('fbCredit');
+    document.getElementById('fbCredit').value = cur > 0 ? cur * 2 : 30;
+    calculate();
+  }
+
+  function setCardOfferPreset(type, v1, v2) {
+    if (type === 'none') {
+      state.directCardType = 'pct';
+      document.getElementById('directCardExtraPct').value = '0';
+      document.getElementById('directCardFlatAmt').value = '0';
+      document.getElementById('directCardFlatMin').value = '0';
+    } else if (type === 'pct') {
+      state.directCardType = 'pct';
+      document.getElementById('directCardExtraPct').value = v1;
+    } else {
+      state.directCardType = 'flat';
+      document.getElementById('directCardFlatAmt').value = v1;
+      document.getElementById('directCardFlatMin').value = v2;
+    }
+    syncSegUI();
+    calculate();
+  }
+
+  function toggleFnc() {
+    state.useFnc = !state.useFnc;
+    syncSegUI();
+    calculate();
+  }
+
+  function pinCurrentHotel() {
+    if (!lastPinSnapshot) return;
+    const defaultLabel = activeSpotName || (lastPinSnapshot.tierShort + ' #' + (pinnedHotels.length + 1));
+    pinnedHotels.push({ ...lastPinSnapshot, label: defaultLabel });
+    if (pinnedHotels.length > 5) pinnedHotels.shift();
+    renderPins();
+  }
+
+  function clearPins() {
+    pinnedHotels = [];
+    renderPins();
+  }
+
+  function deletePin(idx) {
+    pinnedHotels.splice(idx, 1);
+    renderPins();
+  }
+
+  function renderPins() {
+    const card = document.getElementById('pinnedCard');
+    const list = document.getElementById('pinList');
+    list.innerHTML = '';
+    if (!pinnedHotels.length) {
+      card.classList.add('hidden');
+      return;
+    }
+    card.classList.remove('hidden');
+    const minNet = Math.min(...pinnedHotels.map(p => p.net));
+    pinnedHotels.forEach((p, idx) => {
+      const isBest = Math.abs(p.net - minNet) < 0.01 && pinnedHotels.length > 1;
+      const row = document.createElement('div');
+      row.className = 'pin-item' + (isBest ? ' pin-best' : '');
+
+      const left = document.createElement('div');
+      left.className = 'pin-left';
+      const nm = document.createElement('div');
+      nm.className = 'pin-name';
+      nm.textContent = p.label + (isBest ? ' ★ Best' : '');
+      const mt = document.createElement('div');
+      mt.className = 'pin-meta';
+      mt.textContent = `${p.winnerLabel} • ${p.nights}nt`;
+      left.appendChild(nm);
+      left.appendChild(mt);
+
+      const right = document.createElement('div');
+      right.className = 'pin-right';
+      const pr = document.createElement('div');
+      pr.className = 'pin-price';
+      pr.textContent = `${fmt(p.net)} (${fmt(p.net / p.nights)}/nt)`;
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'pin-del';
+      del.textContent = '×';
+      del.onclick = () => deletePin(idx);
+      right.appendChild(pr);
+      right.appendChild(del);
+
+      row.appendChild(left);
+      row.appendChild(right);
+      list.appendChild(row);
+    });
+  }
+
+  function exportBackup() {
+    const payload = JSON.stringify({ state, inputs: collectInputs(), savedSpots });
+    const btn = document.getElementById('exportBtn');
+    const done = () => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Export Backup'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(done).catch(() => fallbackCopy(payload, done));
+    } else {
+      fallbackCopy(payload, done);
+    }
+  }
+
+  function toggleImportForm() {
+    const wrap = document.getElementById('importWrap');
+    wrap.classList.toggle('hidden');
+    document.getElementById('backupStatus').classList.add('hidden');
+  }
+
+  function importBackup() {
+    const raw = (document.getElementById('importJsonInput').value || '').trim();
+    const status = document.getElementById('backupStatus');
+    try {
+      const parsed = JSON.parse(raw);
+      isHydrating = true;
+      if (parsed.state) state = { ...DEFAULT_STATE, ...parsed.state };
+      if (parsed.inputs) {
+        Object.keys(DEFAULT_INPUTS).forEach(id => {
+          if (parsed.inputs[id] === undefined) return;
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.type === 'checkbox') el.checked = !!parsed.inputs[id];
+          else el.value = parsed.inputs[id];
+        });
+      }
+      if (Array.isArray(parsed.savedSpots)) {
+        savedSpots = parsed.savedSpots;
+        saveSpotsToStorage();
+        renderSavedSpots();
+      }
+      isHydrating = false;
+      applyTheme();
+      syncSegUI();
+      handleTierChange(true);
+      document.getElementById('importJsonInput').value = '';
+      document.getElementById('importWrap').classList.add('hidden');
+      status.textContent = 'Backup loaded!';
+      status.style.color = 'var(--green)';
+      status.classList.remove('hidden');
+    } catch (e) {
+      isHydrating = false;
+      status.textContent = 'Invalid backup JSON.';
+      status.style.color = '#ef4444';
+      status.classList.remove('hidden');
+    }
+  }
+
+  function collectInputs() {
+    const inputs = {};
+    Object.keys(DEFAULT_INPUTS).forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      inputs[id] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    return inputs;
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    saveToStorage();
+  }
+
+  function applyTheme() {
+    const isLight = state.theme === 'light';
+    document.body.classList.toggle('light-theme', isLight);
+    document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
+  }
+
+  function setPortalPreset(channel, pct) {
+    if (channel === 'direct') {
+      state.directPortalType = 'pct';
+      document.getElementById('directPortalPct').value = pct;
+    } else {
+      state.otaPortalType = 'pct';
+      document.getElementById('otaPortalPct').value = pct;
+    }
+    syncSegUI();
+    calculate();
+  }
+
+  function handlePriceKey(event, nextId) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      if (nextId) {
+        const nextEl = document.getElementById(nextId);
+        if (nextEl) nextEl.focus();
+      } else {
+        event.target.blur();
+      }
+    }
+  }
+
+  function toggleSpotForm() {
+    const wrap = document.getElementById('spotFormWrap');
+    wrap.classList.toggle('hidden');
+    if (!wrap.classList.contains('hidden')) {
+      document.getElementById('spotNameInput').focus();
+    }
+  }
+
+  function loadSpotsFromStorage() {
+    try {
+      const raw = localStorage.getItem(SPOTS_KEY);
+      if (raw) savedSpots = JSON.parse(raw) || [];
+    } catch (e) {
+      savedSpots = [];
+    }
+    renderSavedSpots();
+  }
+
+  function saveSpotsToStorage() {
+    try {
+      localStorage.setItem(SPOTS_KEY, JSON.stringify(savedSpots));
+    } catch (e) {}
+  }
+
+  function saveCurrentSpot() {
+    const input = document.getElementById('spotNameInput');
+    const name = (input.value || '').trim();
+    if (!name) return;
+
+    const spot = {
+      name,
+      hotelTier: document.getElementById('hotelTier').value,
+      pointCpp: document.getElementById('pointCpp').value,
+      taxRate: document.getElementById('taxRate').value,
+      resortFee: document.getElementById('resortFee').value,
+      flatCityFee: document.getElementById('flatCityFee').value,
+      fbCredit: document.getElementById('fbCredit').value,
+      eqnValue: document.getElementById('eqnValue').value
+    };
+
+    const idx = savedSpots.findIndex(s => s.name.toLowerCase() === name.toLowerCase());
+    if (idx >= 0) savedSpots[idx] = spot;
+    else savedSpots.push(spot);
+
+    activeSpotName = name;
+    input.value = '';
+    document.getElementById('spotFormWrap').classList.add('hidden');
+    saveSpotsToStorage();
+    renderSavedSpots();
+  }
+
+  function applySpot(name) {
+    const spot = savedSpots.find(s => s.name === name);
+    if (!spot) return;
+    isHydrating = true;
+    document.getElementById('hotelTier').value = spot.hotelTier;
+    document.getElementById('pointCpp').value = spot.pointCpp;
+    document.getElementById('taxRate').value = spot.taxRate;
+    document.getElementById('resortFee').value = spot.resortFee;
+    document.getElementById('flatCityFee').value = spot.flatCityFee;
+    document.getElementById('fbCredit').value = spot.fbCredit;
+    document.getElementById('eqnValue').value = spot.eqnValue;
+    activeSpotName = spot.name;
+    isHydrating = false;
+    handleTierChange(true);
+    renderSavedSpots();
+  }
+
+  function deleteSpot(event, name) {
+    event.stopPropagation();
+    savedSpots = savedSpots.filter(s => s.name !== name);
+    if (activeSpotName === name) activeSpotName = '';
+    saveSpotsToStorage();
+    renderSavedSpots();
+  }
+
+  function renderSavedSpots() {
+    const row = document.getElementById('savedSpotsRow');
+    row.innerHTML = '';
+    if (!savedSpots.length) {
+      row.classList.add('hidden');
+      return;
+    }
+    row.classList.remove('hidden');
+    savedSpots.forEach(spot => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (activeSpotName === spot.name ? ' active' : '');
+      btn.onclick = () => applySpot(spot.name);
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = spot.name;
+      btn.appendChild(labelSpan);
+
+      const delSpan = document.createElement('span');
+      delSpan.className = 'chip-del';
+      delSpan.textContent = '×';
+      delSpan.onclick = (e) => deleteSpot(e, spot.name);
+      btn.appendChild(delSpan);
+
+      row.appendChild(btn);
+    });
+  }
+
+  function copyVerdictSummary() {
+    if (!lastSummaryText) return;
+    const btn = document.getElementById('copyVerdictBtn');
+    const done = () => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastSummaryText).then(done).catch(() => fallbackCopy(lastSummaryText, done));
+    } else {
+      fallbackCopy(lastSummaryText, done);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  function syncSegUI() {
+    Object.keys(DEFAULT_STATE).forEach(key => {
+      if (key === 'offersOpen' || key === 'setupOpen' || key === 'perksOpen' || key === 'theme' || key === 'useFnc') return;
+      const group = document.getElementById(key + 'Group');
+      if (group) {
+        group.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.val === state[key]);
+        });
+      }
+    });
+
+    document.getElementById('directPortalPctWrap').classList.toggle('hidden', state.directPortalType !== 'pct');
+    document.getElementById('directPortalFlatWrap').classList.toggle('hidden', state.directPortalType !== 'flat');
+    document.getElementById('directCardPctWrap').classList.toggle('hidden', state.directCardType !== 'pct');
+    document.getElementById('directCardFlatWrap').classList.toggle('hidden', state.directCardType !== 'flat');
+    document.getElementById('otaPortalPctWrap').classList.toggle('hidden', state.otaPortalType !== 'pct');
+    document.getElementById('otaPortalFlatWrap').classList.toggle('hidden', state.otaPortalType !== 'flat');
+    document.getElementById('otaCardPctWrap').classList.toggle('hidden', state.otaCardType !== 'pct');
+    document.getElementById('otaCardFlatWrap').classList.toggle('hidden', state.otaCardType !== 'flat');
+
+    document.getElementById('setupBody').classList.toggle('open', !!state.setupOpen);
+    document.getElementById('setupChevron').textContent = state.setupOpen ? '▲ Hide' : '▼ Edit';
+
+    document.getElementById('perksBody').classList.toggle('open', !!state.perksOpen);
+    document.getElementById('perksChevron').textContent = state.perksOpen ? '▲ Hide' : '▼ Edit';
+
+    document.getElementById('offersBody').classList.toggle('open', !!state.offersOpen);
+    document.getElementById('offersChevron').textContent = state.offersOpen ? '▲ Hide' : '▼ Edit';
+    document.getElementById('fncToggleBtn').classList.toggle('active', !!state.useFnc);
+  }
+
+  function syncActiveChips() {
+    document.querySelectorAll('.chip-row[data-chip-for]').forEach(row => {
+      const targetId = row.dataset.chipFor;
+      const currentVal = num(targetId);
+      const hasInput = document.getElementById(targetId) && document.getElementById(targetId).value.trim() !== '';
+      row.querySelectorAll('.chip[data-chip-val]').forEach(chip => {
+        const chipVal = parseFloat(chip.dataset.chipVal);
+        chip.classList.toggle('active', hasInput && Math.abs(currentVal - chipVal) < 0.001);
+      });
+    });
+  }
+
+  function setSeg(key, val) {
+    state[key] = val;
+    syncSegUI();
+    calculate();
+  }
+
+  function syncBaseCard(channel, fromFlat) {
+    if (channel === 'direct') {
+      if (fromFlat) {
+        document.getElementById('directCardBasePct').value = document.getElementById('directCardBasePctFlat').value;
+      } else {
+        document.getElementById('directCardBasePctFlat').value = document.getElementById('directCardBasePct').value;
+      }
+    } else {
+      if (fromFlat) {
+        document.getElementById('otaCardBasePct').value = document.getElementById('otaCardBasePctFlat').value;
+      } else {
+        document.getElementById('otaCardBasePctFlat').value = document.getElementById('otaCardBasePct').value;
+      }
+    }
+    calculate();
+  }
+
+  function toggleSetupAccordion() {
+    state.setupOpen = !state.setupOpen;
+    syncSegUI();
+    saveToStorage();
+  }
+
+  function togglePerksAccordion() {
+    state.perksOpen = !state.perksOpen;
+    syncSegUI();
+    saveToStorage();
+  }
+
+  function toggleOffersAccordion() {
+    state.offersOpen = !state.offersOpen;
+    syncSegUI();
+    saveToStorage();
+  }
+
+  function handleTierChange(keepCustom) {
+    const tierKey = document.getElementById('hotelTier').value;
+    const tier = TIERS[tierKey];
+    if (!keepCustom && tier) {
+      document.getElementById('pointCpp').value = tier.defaultCpp;
+
+    }
+    const hintEl = document.getElementById('hiltonFbHint');
+    if (tier && tier.isHiltonGold) {
+      hintEl.classList.remove('hidden');
+    } else {
+      hintEl.classList.add('hidden');
+    }
+    calculate();
+  }
+
+  function applyHiltonFbHint() {
+    const current = num('fbCredit');
+    const nextVal = current === 15 ? 30 : 15;
+    document.getElementById('fbCredit').value = nextVal;
+    calculate();
+  }
+
+  function disableAaaSafe() {
+    document.getElementById('aaaRateSafe').checked = false;
+    calculate();
+  }
+
+  function clearPrices() {
+    document.getElementById('priceDirect').value = '';
+    document.getElementById('priceId90').value = '';
+    document.getElementById('priceOta').value = '';
+    document.getElementById('awardPtsNight').value = '';
+    calculate();
+  }
+
+  function resetDefaults() {
+    isHydrating = true;
+    state = { ...DEFAULT_STATE };
+    activeSpotName = '';
+    Object.keys(DEFAULT_INPUTS).forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox') {
+        el.checked = DEFAULT_INPUTS[id];
+      } else {
+        el.value = DEFAULT_INPUTS[id];
+      }
+    });
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+    isHydrating = false;
+    applyTheme();
+    syncSegUI();
+    handleTierChange(true);
+    renderSavedSpots();
+  }
+
+  function saveToStorage() {
+    if (isHydrating) return;
+    try {
+      const inputs = {};
+      Object.keys(DEFAULT_INPUTS).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        inputs[id] = el.type === 'checkbox' ? el.checked : el.value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, inputs }));
+    } catch (e) {}
+  }
+
+  function loadFromStorage() {
+    isHydrating = true;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.state) {
+          state = { ...DEFAULT_STATE, ...parsed.state };
+        }
+        if (parsed.inputs) {
+          Object.keys(DEFAULT_INPUTS).forEach(id => {
+            if (parsed.inputs[id] === undefined) return;
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.type === 'checkbox') {
+              el.checked = !!parsed.inputs[id];
+            } else {
+              el.value = parsed.inputs[id];
+            }
+          });
+        }
+      }
+    } catch (e) {}
+    isHydrating = false;
+    applyTheme();
+    syncSegUI();
+  }
+
+  function updateSetupSummary() {
+    const tier = TIERS[document.getElementById('hotelTier').value] || TIERS.hilton_std;
+    const nights = Math.max(1, Math.round(num('nights') || 1));
+    const tax = num('taxRate');
+    const resFee = num('resortFee');
+    const cityFee = num('flatCityFee');
+    const promo = document.getElementById('promoBoost').value;
+    const parts = [tier.short, `${nights}nt`, `${tax}% tax`];
+    if (resFee > 0) parts.push(`$${resFee}/nt resort`);
+    if (cityFee > 0) parts.push(`$${cityFee}/nt city`);
+    if (promo !== 'none') parts.push('Promo ON');
+    if (activeSpotName) parts.unshift(activeSpotName);
+    document.getElementById('setupSummary').textContent = parts.join(' • ');
+  }
+
+  function updatePerksSummary(tieCushion) {
+    const fb = num('fbCredit');
+    const eqn = num('eqnValue');
+    const parts = [`$${tieCushion} cushion`];
+    if (fb > 0) parts.push(`$${fb}/nt F&B`);
+    if (eqn > 0) parts.push(`$${eqn}/nt Perks`);
+    if (state.cancelFlex === 'id90_strict') parts.push('ID90 Strict');
+    if (state.cancelFlex === 'dir_strict') parts.push('Direct Strict');
+    if (parts.length === 1) parts.push('No extra perks');
+    document.getElementById('perksSummary').textContent = parts.join(' • ');
+  }
+
+  function updateOffersSummary() {
+    const dirBase = num('directCardBasePct');
+    const id90Base = num('id90CardPct');
+    const otaBase = num('otaCardBasePct');
+    const aaaSafe = document.getElementById('aaaRateSafe').checked;
+
+    let dirPart = `Direct: ${dirBase}% Card`;
+    let activeLabel = '';
+
+    if (!aaaSafe) {
+      if (state.directPortalType === 'pct' && num('directPortalPct') > 0) {
+        dirPart += ` + ${num('directPortalPct')}% Portal`;
+        activeLabel = `${num('directPortalPct')}% Portal`;
+      } else if (state.directPortalType === 'flat' && num('directPortalFlatAmt') > 0) {
+        dirPart += ` + $${num('directPortalFlatAmt')} Portal`;
+        activeLabel = `$${num('directPortalFlatAmt')} Portal`;
+      }
+    }
+    if (state.directCardType === 'pct' && num('directCardExtraPct') > 0) {
+      dirPart += ` + ${num('directCardExtraPct')}% Offer`;
+      if (!activeLabel) activeLabel = `+${num('directCardExtraPct')}% Card`;
+    } else if (state.directCardType === 'flat' && num('directCardFlatAmt') > 0) {
+      dirPart += ` + $${num('directCardFlatAmt')} Offer`;
+      if (!activeLabel) activeLabel = `+$${num('directCardFlatAmt')} Card`;
+    }
+    if (!activeLabel && (num('otaPortalPct') > 0 || num('otaPortalFlatAmt') > 0 || num('otaLoyaltyPct') > 0)) {
+      activeLabel = 'OTA Offer Active';
+    }
+
+    const pill = document.getElementById('activeOfferPill');
+    pill.textContent = activeLabel;
+    pill.classList.toggle('hidden', !activeLabel);
+
+    document.getElementById('offersSummary').textContent =
+      `${dirPart} | ID90: ${id90Base}% | OTA: ${otaBase}%`;
+  }
+
+  function computeChannelPrices(rawInput, mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity) {
+    if (rawInput <= 0) return null;
+    let grandTotal = 0;
+    let eligiblePreTaxRoom = 0;
+
+    if (mode === 'grand') {
+      if (resortInc === 'inc') {
+        grandTotal = rawInput;
+        const afterCityRemoved = Math.max(0, grandTotal - totalFlatCity);
+        const preTaxTotalWithResort = afterCityRemoved / (1 + taxDecimal);
+        eligiblePreTaxRoom = Math.max(0, preTaxTotalWithResort - totalResortPreTax);
+      } else {
+        const afterCityRemoved = Math.max(0, rawInput - totalFlatCity);
+        eligiblePreTaxRoom = afterCityRemoved / (1 + taxDecimal);
+        grandTotal = rawInput + totalResortPreTax * (1 + taxDecimal);
+      }
+    } else {
+      eligiblePreTaxRoom = rawInput * nights;
+      grandTotal = (eligiblePreTaxRoom + totalResortPreTax) * (1 + taxDecimal) + totalFlatCity;
+    }
+
+    return {
+      grandTotal,
+      eligiblePreTaxRoom
+    };
+  }
+
+  function evalChannelNet(channel, rawInput, mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity, tier, cppDollars, promo, rakMult, aaaSafe, directPerksVal) {
+    const p = computeChannelPrices(rawInput, mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity);
+    if (!p) return null;
+
+    if (channel === 'direct') {
+      let effectiveMult = tier.baseMult * (1 + tier.eliteBonus);
+      if (promo === '2x_base') effectiveMult += tier.baseMult;
+      if (promo === '3x_base') effectiveMult += (tier.baseMult * 2);
+
+      let totalPoints = p.eligiblePreTaxRoom * effectiveMult;
+      if (promo === '2000_stay') totalPoints += 2000;
+      if (promo === '2500_stay') totalPoints += 2500;
+      if (promo === '3000_2nt' && nights >= 2) totalPoints += 3000;
+
+      const ptsVal = totalPoints * cppDollars * 0.90;
+
+      let portVal = 0;
+      if (!aaaSafe) {
+        if (state.directPortalType === 'pct') {
+          portVal = p.eligiblePreTaxRoom * (num('directPortalPct') / 100) * rakMult * 0.95;
+        } else {
+          const fAmt = num('directPortalFlatAmt');
+          const fMin = num('directPortalFlatMin');
+          if (p.eligiblePreTaxRoom >= fMin && fAmt > 0) {
+            portVal = fAmt * rakMult * 0.95;
+          }
+        }
+      }
+
+      let cardVal = p.grandTotal * (num('directCardBasePct') / 100);
+      if (state.directCardType === 'pct') {
+        cardVal += p.grandTotal * (num('directCardExtraPct') / 100);
+      } else {
+        const cFlat = num('directCardFlatAmt');
+        const cMin = num('directCardFlatMin');
+        if (p.grandTotal >= cMin && cFlat > 0) {
+          cardVal += cFlat;
+        }
+      }
+
+      const net = p.grandTotal - ptsVal - portVal - cardVal - directPerksVal;
+      return { ...p, ptsVal, portVal, cardVal, net };
+    }
+
+    if (channel === 'ota') {
+      const ptsVal = p.eligiblePreTaxRoom * (num('otaLoyaltyPct') / 100) * 0.90;
+
+      let portVal = 0;
+      if (state.otaPortalType === 'pct') {
+        portVal = p.eligiblePreTaxRoom * (num('otaPortalPct') / 100) * rakMult * 0.95;
+      } else {
+        const fAmt = num('otaPortalFlatAmt');
+        const fMin = num('otaPortalFlatMin');
+        if (p.eligiblePreTaxRoom >= fMin && fAmt > 0) {
+          portVal = fAmt * rakMult * 0.95;
+        }
+      }
+
+      let cardVal = p.grandTotal * (num('otaCardBasePct') / 100);
+      if (state.otaCardType === 'pct') {
+        cardVal += p.grandTotal * (num('otaCardExtraPct') / 100);
+      } else {
+        const cFlat = num('otaCardFlatAmt');
+        const cMin = num('otaCardFlatMin');
+        if (p.grandTotal >= cMin && cFlat > 0) {
+          cardVal += cFlat;
+        }
+      }
+
+      const net = p.grandTotal - ptsVal - portVal - cardVal;
+      return { ...p, ptsVal, portVal, cardVal, net };
+    }
+
+    return null;
+  }
+
+  function rawInputForPreTax(targetPreTax, mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity) {
+    if (targetPreTax <= 0) return 0;
+    if (mode === 'pretax') return targetPreTax / nights;
+    if (resortInc === 'inc') {
+      return (targetPreTax + totalResortPreTax) * (1 + taxDecimal) + totalFlatCity;
+    }
+    return targetPreTax * (1 + taxDecimal) + totalFlatCity;
+  }
+
+  function rawInputForGrand(targetGrand, mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity) {
+    if (targetGrand <= 0) return 0;
+    if (mode === 'grand') {
+      if (resortInc === 'inc') return targetGrand;
+      return Math.max(0, targetGrand - totalResortPreTax * (1 + taxDecimal));
+    }
+    const preTaxRoom = ((targetGrand - totalFlatCity) / (1 + taxDecimal)) - totalResortPreTax;
+    return Math.max(0, preTaxRoom / nights);
+  }
+
+  function solveCutoff(channel, targetNet, mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity, tier, cppDollars, promo, rakMult, aaaSafe, directPerksVal) {
+    const breaks = [0.01, 100000];
+    if (channel === 'direct') {
+      if (!aaaSafe && state.directPortalType === 'flat' && num('directPortalFlatMin') > 0) {
+        breaks.push(rawInputForPreTax(num('directPortalFlatMin'), mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity));
+      }
+      if (state.directCardType === 'flat' && num('directCardFlatMin') > 0) {
+        breaks.push(rawInputForGrand(num('directCardFlatMin'), mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity));
+      }
+    } else {
+      if (state.otaPortalType === 'flat' && num('otaPortalFlatMin') > 0) {
+        breaks.push(rawInputForPreTax(num('otaPortalFlatMin'), mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity));
+      }
+      if (state.otaCardType === 'flat' && num('otaCardFlatMin') > 0) {
+        breaks.push(rawInputForGrand(num('otaCardFlatMin'), mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity));
+      }
+    }
+
+    const sorted = Array.from(new Set(breaks.filter(v => v >= 0.01 && v <= 100000))).sort((a, b) => a - b);
+    let maxPassing = 0;
+    const eps = 1e-4;
+
+    for (let s = 0; s < sorted.length - 1; s++) {
+      let lo = sorted[s] + (s === 0 ? 0 : eps);
+      let hi = sorted[s + 1] - (s === sorted.length - 2 ? 0 : eps);
+      if (lo > hi) continue;
+
+      const netLo = evalChannelNet(channel, lo, mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity, tier, cppDollars, promo, rakMult, aaaSafe, directPerksVal).net;
+      const netHi = evalChannelNet(channel, hi, mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity, tier, cppDollars, promo, rakMult, aaaSafe, directPerksVal).net;
+
+      if (netLo > targetNet) continue;
+      if (netHi <= targetNet) {
+        maxPassing = Math.max(maxPassing, hi);
+        continue;
+      }
+
+      let a = lo, b = hi;
+      for (let i = 0; i < 36; i++) {
+        const mid = (a + b) / 2;
+        const n = evalChannelNet(channel, mid, mode, resortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity, tier, cppDollars, promo, rakMult, aaaSafe, directPerksVal).net;
+        if (n <= targetNet) a = mid;
+        else b = mid;
+      }
+      maxPassing = Math.max(maxPassing, a);
+    }
+
+    const suffix = mode === 'grand' ? ' tot' : '/nt';
+    return fmt(maxPassing) + suffix;
+  }
+
+  function highlightWinningColumn(winChannel) {
+    document.querySelectorAll('th[data-col], td[data-col]').forEach(el => {
+      el.classList.remove('win-col-direct', 'win-col-id90', 'win-col-ota');
+      if (winChannel && el.dataset.col === winChannel) {
+        el.classList.add('win-col-' + winChannel);
+      }
+    });
+  }
+
+  function updateVizBars(dirRes, id90P, id90Net, otaRes, awardVal, div) {
+    const wrap = document.getElementById('vizBarsWrap');
+    if (!dirRes || !id90P) {
+      wrap.classList.add('hidden');
+      return;
+    }
+    wrap.classList.remove('hidden');
+
+    const maxGrand = Math.max(
+      dirRes.grandTotal,
+      id90P.grandTotal,
+      otaRes ? otaRes.grandTotal : 0,
+      awardVal > 0 ? awardVal : 0,
+      1
+    );
+
+    const setBar = (netId, savedId, valId, grand, net) => {
+      const clampedNet = Math.max(0, net);
+      const saved = Math.max(0, grand - clampedNet);
+      document.getElementById(netId).style.width = ((clampedNet / maxGrand) * 100).toFixed(1) + '%';
+      if (savedId) {
+        document.getElementById(savedId).style.width = ((saved / maxGrand) * 100).toFixed(1) + '%';
+      }
+      document.getElementById(valId).textContent = fmt(net / div);
+    };
+
+    setBar('vizNetDir', 'vizSavedDir', 'vizValDir', dirRes.grandTotal, dirRes.net);
+    setBar('vizNetId90', 'vizSavedId90', 'vizValId90', id90P.grandTotal, id90Net);
+
+    const otaRow = document.getElementById('vizRowOta');
+    if (otaRes) {
+      otaRow.classList.remove('hidden');
+      setBar('vizNetOta', 'vizSavedOta', 'vizValOta', otaRes.grandTotal, otaRes.net);
+    } else {
+      otaRow.classList.add('hidden');
+    }
+
+    const ptsRow = document.getElementById('vizRowPoints');
+    if (awardVal > 0) {
+      ptsRow.classList.remove('hidden');
+      setBar('vizNetPoints', null, 'vizValPoints', awardVal, awardVal);
+    } else {
+      ptsRow.classList.add('hidden');
+    }
+  }
+
+  function calculate() {
+    document.getElementById('directCardBasePctFlat').value = document.getElementById('directCardBasePct').value;
+    document.getElementById('otaCardBasePctFlat').value = document.getElementById('otaCardBasePct').value;
+    updateSetupSummary();
+    updateOffersSummary();
+    syncActiveChips();
+    saveToStorage();
+
+    const tierKey = document.getElementById('hotelTier').value;
+    const tier = TIERS[tierKey] || TIERS.hilton_std;
+    const cppDollars = num('pointCpp') / 100;
+    const promo = document.getElementById('promoBoost').value;
+    const nights = Math.max(1, Math.round(num('nights') || 1));
+    const taxDecimal = num('taxRate') / 100;
+    const resortFeeNight = num('resortFee');
+    const totalResortPreTax = resortFeeNight * nights;
+    const totalFlatCity = num('flatCityFee') * nights;
+
+    document.getElementById('directResortWrap').classList.toggle('hidden', !(resortFeeNight > 0 && state.directPriceMode === 'grand'));
+    document.getElementById('id90ResortWrap').classList.toggle('hidden', !(resortFeeNight > 0 && state.id90PriceMode === 'grand'));
+    document.getElementById('otaResortWrap').classList.toggle('hidden', !(resortFeeNight > 0 && state.otaPriceMode === 'grand'));
+
+    const rawDirect = num('priceDirect');
+    const rawId90 = num('priceId90');
+    const rawOta = num('priceOta');
+    const awardPtsNight = num('awardPtsNight');
+    const awardTotalVal = (!state.useFnc && awardPtsNight > 0) ? (awardPtsNight * nights * cppDollars) : 0;
+
+    const awardPreviewEl = document.getElementById('awardValPreview');
+    if (state.useFnc) {
+      awardPreviewEl.textContent = 'FNC ($0 cash)';
+    } else if (awardTotalVal > 0) {
+      awardPreviewEl.textContent = `${fmt(awardTotalVal / nights)}/nt (${fmt(awardTotalVal)} tot)`;
+    } else {
+      awardPreviewEl.textContent = 'Points Check';
+    }
+
+    const rakMult = parseFloat(state.rakutenMult) || 1.0;
+    const aaaSafe = document.getElementById('aaaRateSafe').checked;
+    const hasDirPortalInput = (state.directPortalType === 'pct' && num('directPortalPct') > 0) ||
+                              (state.directPortalType === 'flat' && num('directPortalFlatAmt') > 0);
+    document.getElementById('portalAaaWarning').classList.toggle('hidden', !(aaaSafe && hasDirPortalInput));
+
+    const fbNetVal = num('fbCredit') * nights * 0.60;
+    const eqnTotalVal = num('eqnValue') * nights;
+    const directPerksVal = fbNetVal + eqnTotalVal;
+
+    let tieCushion = 15;
+    if (state.lateCheckout === 'yes') tieCushion += 15;
+    if (state.upgradeLikely === 'yes') tieCushion += 15;
+    if (state.cancelFlex === 'id90_strict') tieCushion += (10 * nights);
+    if (state.cancelFlex === 'dir_strict') tieCushion -= (10 * nights);
+    updatePerksSummary(tieCushion);
+
+    const dirRes = evalChannelNet('direct', rawDirect, state.directPriceMode, state.directResortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity, tier, cppDollars, promo, rakMult, aaaSafe, directPerksVal);
+    const id90P = computeChannelPrices(rawId90, state.id90PriceMode, state.id90ResortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity);
+    const otaRes = evalChannelNet('ota', rawOta, state.otaPriceMode, state.otaResortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity, tier, cppDollars, promo, rakMult, aaaSafe, 0);
+
+    let id90CardVal = 0, id90Net = 0;
+    if (id90P) {
+      id90CardVal = id90P.grandTotal * (num('id90CardPct') / 100);
+      id90Net = id90P.grandTotal - id90CardVal;
+    }
+
+    let dirCutoffDisplay = '—';
+    let otaCutoffDisplay = '—';
+    if (id90P) {
+      const bestNonDirectNet = otaRes ? Math.min(id90Net, otaRes.net) : id90Net;
+      dirCutoffDisplay = solveCutoff('direct', bestNonDirectNet + tieCushion, state.directPriceMode, state.directResortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity, tier, cppDollars, promo, rakMult, aaaSafe, directPerksVal);
+      otaCutoffDisplay = solveCutoff('ota', id90Net, state.otaPriceMode, state.otaResortInc, nights, taxDecimal, totalResortPreTax, totalFlatCity, tier, cppDollars, promo, rakMult, aaaSafe, 0);
+    }
+
+    const div = state.tableViewMode === 'pernight' ? nights : 1;
+    const fmtTbl = (v) => fmt(v / div);
+    const fmtDed = (v) => fmtDeduct(v / div);
+
+    document.querySelectorAll('th[data-col="ota"], td[data-col="ota"]').forEach(el => {
+      el.classList.toggle('hidden', !otaRes);
+    });
+
+    updateVizBars(dirRes, id90P, id90Net, otaRes, awardTotalVal, div);
+
+    document.getElementById('m_cash_dir').textContent = dirRes ? fmtTbl(dirRes.grandTotal) : '—';
+    document.getElementById('m_cash_id90').textContent = id90P ? fmtTbl(id90P.grandTotal) : '—';
+    document.getElementById('m_cash_ota').textContent = otaRes ? fmtTbl(otaRes.grandTotal) : '—';
+
+    document.getElementById('m_pre_dir').textContent = dirRes ? fmtTbl(dirRes.eligiblePreTaxRoom) : '—';
+    document.getElementById('m_pre_id90').textContent = id90P ? fmtTbl(id90P.eligiblePreTaxRoom) : '—';
+    document.getElementById('m_pre_ota').textContent = otaRes ? fmtTbl(otaRes.eligiblePreTaxRoom) : '—';
+
+    document.getElementById('m_pts_dir').textContent = dirRes ? fmtDed(dirRes.ptsVal) : '—';
+    document.getElementById('m_pts_id90').textContent = '$0.00';
+    document.getElementById('m_pts_ota').textContent = otaRes ? fmtDed(otaRes.ptsVal) : '—';
+
+    document.getElementById('m_port_dir').textContent = dirRes ? (aaaSafe && hasDirPortalInput ? '$0.00 (AAA)' : fmtDed(dirRes.portVal)) : '—';
+    document.getElementById('m_port_id90').textContent = '$0.00';
+    document.getElementById('m_port_ota').textContent = otaRes ? fmtDed(otaRes.portVal) : '—';
+
+    document.getElementById('m_card_dir').textContent = dirRes ? fmtDed(dirRes.cardVal) : '—';
+    document.getElementById('m_card_id90').textContent = id90P ? fmtDed(id90CardVal) : '—';
+    document.getElementById('m_card_ota').textContent = otaRes ? fmtDed(otaRes.cardVal) : '—';
+
+    document.getElementById('m_fb_dir').textContent = dirRes ? fmtDed(directPerksVal) : '—';
+    document.getElementById('m_fb_id90').textContent = '$0.00';
+    document.getElementById('m_fb_ota').textContent = '$0.00';
+
+    const netDirEl = document.getElementById('m_net_dir');
+    const netId90El = document.getElementById('m_net_id90');
+    const netOtaEl = document.getElementById('m_net_ota');
+
+    netDirEl.textContent = dirRes ? fmtTbl(dirRes.net) : '—';
+    netId90El.textContent = id90P ? fmtTbl(id90Net) : '—';
+    netOtaEl.textContent = otaRes ? fmtTbl(otaRes.net) : '—';
+
+    netDirEl.classList.remove('win-cell');
+    netId90El.classList.remove('win-cell');
+    netOtaEl.classList.remove('win-cell');
+
+    document.getElementById('m_cut_dir').textContent = dirCutoffDisplay;
+    document.getElementById('m_cut_ota').textContent = otaCutoffDisplay;
+
+    // Verdict Bar
+    const bar = document.getElementById('verdictBar');
+    const head = document.getElementById('verdictHeadline');
+    const sub = document.getElementById('verdictSub');
+    const badge = document.getElementById('verdictBadge');
+    const copyBtn = document.getElementById('copyVerdictBtn');
+    const pinBtn = document.getElementById('pinHotelBtn');
+
+    bar.className = 'verdict-bar';
+
+    if (!dirRes || !id90P) {
+      head.textContent = 'Enter Direct & ID90 Prices';
+      sub.textContent = 'Type both prices above to see which channel wins';
+      badge.classList.add('hidden');
+      copyBtn.classList.add('hidden');
+      pinBtn.classList.add('hidden');
+      highlightWinningColumn(null);
+      lastSummaryText = '';
+      lastPinSnapshot = null;
+      return;
+    }
+
+    badge.classList.remove('hidden');
+    copyBtn.classList.remove('hidden');
+    pinBtn.classList.remove('hidden');
+
+    const candidates = [
+      { id: 'direct', label: 'Book Direct', net: dirRes.net },
+      { id: 'id90', label: 'Book ID90', net: id90Net }
+    ];
+    if (otaRes) {
+      candidates.push({ id: 'ota', label: 'Book OTA', net: otaRes.net });
+    }
+    if (awardTotalVal > 0) {
+      candidates.push({ id: 'points', label: 'Book Points', net: awardTotalVal });
+    }
+
+    candidates.sort((a, b) => a.net - b.net);
+    const winner = candidates[0];
+    const runnerUp = candidates[1];
+
+    const diffFromBestToDirect = dirRes.net - winner.net;
+    if (winner.id !== 'direct' && winner.id !== 'points' && diffFromBestToDirect <= tieCushion) {
+      bar.classList.add('verdict-tie');
+      netDirEl.classList.add('win-cell');
+      highlightWinningColumn('direct');
+      head.textContent = `Book Direct (Tie-Breaker Win)`;
+      sub.textContent = `${fmt(dirRes.net)} (${fmt(dirRes.net / nights)}/nt) — within $${tieCushion} cushion (+${fmt(diffFromBestToDirect)} vs ${winner.label.replace('Book ', '')})`;
+      badge.textContent = `Cushion $${tieCushion}`;
+      lastPinSnapshot = { tierShort: tier.short, winnerLabel: 'Direct (Tie-Break)', net: dirRes.net, nights };
+      lastSummaryText = `${nights}nt Stay: Direct ${fmt(dirRes.net)} (${fmt(dirRes.net / nights)}/nt) vs ID90 ${fmt(id90Net)} (${fmt(id90Net / nights)}/nt) -> Book Direct (within $${tieCushion} tie-breaker cushion)`;
+      return;
+    }
+
+    const savings = runnerUp.net - winner.net;
+    const isCloseCall = savings < 12;
+
+    highlightWinningColumn(winner.id === 'points' ? null : winner.id);
+
+    if (winner.id === 'points') {
+      bar.classList.add(isCloseCall ? 'verdict-tie' : 'verdict-points');
+      head.textContent = isCloseCall ? `Close Call: Points Edge Ahead` : `Book With Points Wins`;
+      sub.textContent = `${fmt(awardTotalVal)} (${fmt(awardTotalVal / nights)}/nt) vs ${runnerUp.label.replace('Book ', '')} ${fmt(runnerUp.net)} (${fmt(runnerUp.net / nights)}/nt)`;
+    } else if (winner.id === 'direct') {
+      bar.classList.add(isCloseCall ? 'verdict-tie' : 'verdict-direct');
+      netDirEl.classList.add('win-cell');
+      head.textContent = isCloseCall ? `Close Call: Direct Edges Ahead` : `Book Direct Wins`;
+      sub.textContent = `${fmt(winner.net)} (${fmt(winner.net / nights)}/nt) vs ${runnerUp.label.replace('Book ', '')} ${fmt(runnerUp.net)} (${fmt(runnerUp.net / nights)}/nt)`;
+    } else {
+      if (winner.id === 'id90') {
+        bar.classList.add(isCloseCall ? 'verdict-tie' : 'verdict-id90');
+        netId90El.classList.add('win-cell');
+      } else {
+        bar.classList.add(isCloseCall ? 'verdict-tie' : 'verdict-ota');
+        netOtaEl.classList.add('win-cell');
+      }
+      const dropNeeded = Math.max(0, diffFromBestToDirect - tieCushion);
+      head.textContent = isCloseCall ? `Close Call: ${winner.label.replace('Book ', '')} Edges Ahead` : `${winner.label} Wins`;
+      sub.textContent = `${winner.label.replace('Book ', '')} ${fmt(winner.net / nights)}/nt vs Direct ${fmt(dirRes.net / nights)}/nt • Needs -${fmt(dropNeeded / nights)}/nt`;
+    }
+
+    if (state.useFnc) {
+      awardPreviewEl.textContent = `FNC saves ${fmt(winner.net / nights)}/nt vs ${winner.label.replace('Book ', '')}`;
+    }
+    badge.textContent = `Save ${fmt(savings)}`;
+    lastPinSnapshot = { tierShort: tier.short, winnerLabel: winner.label, net: winner.net, nights };
+    lastSummaryText = `${nights}nt Stay: Direct ${fmt(dirRes.net)} (${fmt(dirRes.net / nights)}/nt) vs ID90 ${fmt(id90Net)} (${fmt(id90Net / nights)}/nt)${otaRes ? ` vs OTA ${fmt(otaRes.net)}` : ''}${awardTotalVal > 0 ? ` vs Points ${fmt(awardTotalVal)}` : ''} -> ${winner.label} wins (saves ${fmt(savings)})`;
+  }
+
+  loadSpotsFromStorage();
+  loadFromStorage();
+  handleTierChange(true);
+</script>
+</body>
+</html>
